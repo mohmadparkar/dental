@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 export type Doctor = { name: string; role: string; creds: string; img: string };
 export type Treatment = {
@@ -13,13 +13,6 @@ export type Treatment = {
 };
 export type Slide = { src: string; alt: string };
 export type Review = { quote: string; name: string; tag: string; img: string };
-
-const NAV = [
-  ["Treatments", "#treatments"],
-  ["Experience", "#experience"],
-  ["Specialists", "#specialists"],
-  ["Pricing", "#pricing"],
-] as const;
 
 /* ---------- Scroll reveal and counters: one observer for the page ---------- */
 export function Motion() {
@@ -41,28 +34,68 @@ export function Motion() {
       requestAnimationFrame(tick);
     };
 
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const el = e.target as HTMLElement;
-          el.classList.add("is-in");
-          if (el.dataset.count) count(el);
-          io.unobserve(el);
-        }),
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+    const show = (el: HTMLElement) => {
+      el.classList.add("is-in");
+      if (el.dataset.count) count(el);
+    };
+    // Most things reveal once they are clearly inside the screen (12% up from the bottom), so the
+    // motion is seen rather than finished off-screen. The footer triggers at the edge, since the
+    // end of the page can't climb any higher.
+    const watch = (margin: string, onHit: (el: HTMLElement) => void) => {
+      const o: IntersectionObserver = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            onHit(e.target as HTMLElement);
+            o.unobserve(e.target);
+          }),
+        { threshold: 0, rootMargin: margin },
+      );
+      return o;
+    };
+    const io = watch("0px 0px -12% 0px", show);
+    const edge = watch("0px", show);
+    // A [data-late] block (the centred interludes) plays as one staggered sequence, started when
+    // its headline is ~40% up the screen, where the eye already is.
+    const late = watch("0px 0px -40% 0px", (anchor) =>
+      anchor.closest("[data-late]")!.querySelectorAll<HTMLElement>("[data-reveal],[data-count]").forEach(show),
     );
-    document.querySelectorAll("[data-reveal],[data-count]").forEach((el) => io.observe(el));
+    document.querySelectorAll<HTMLElement>("[data-late]").forEach((block) => {
+      late.observe(block.querySelector(".mask") ?? block);
+    });
+    // Lines start squeezed to a point by their transform (scaleX/Y(0)), and the observer measures
+    // that point, so a line growing from a low corner never "enters". Lines are triggered by their
+    // parent instead: when the frame or block arrives, every line in it draws.
+    const lineWatch = watch("0px 0px -12% 0px", (box) =>
+      box.querySelectorAll<HTMLElement>(':scope > [data-reveal="line-x"], :scope > [data-reveal="line-y"]').forEach(show),
+    );
+    const boxes = new Set<HTMLElement>();
+    document.querySelectorAll<HTMLElement>("[data-reveal],[data-count]").forEach((el) => {
+      if (el.closest("[data-late]")) return;
+      const isLine = el.dataset.reveal === "line-x" || el.dataset.reveal === "line-y";
+      if (isLine && el.parentElement) {
+        if (!boxes.has(el.parentElement)) {
+          boxes.add(el.parentElement);
+          lineWatch.observe(el.parentElement);
+        }
+        return;
+      }
+      (el.closest("footer") ? edge : io).observe(el);
+    });
 
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      late.disconnect();
+      edge.disconnect();
+      lineWatch.disconnect();
+    };
   }, []);
   return null;
 }
 
-/* ---------- Navigation: a conventional clinic header.
-   Transparent over the hero; once scrolled it becomes a solid cream bar. ---------- */
-const MENU_IMG = "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=600&q=80";
-
+/* ---------- Navigation: logo, phone, book and a menu button on every screen size.
+   The menu opens full screen (after the reference): large tracked-caps links staggering in,
+   with gold-headed groups for treatments and visiting. ---------- */
 const PhoneIcon = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
     <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
@@ -76,17 +109,27 @@ const CalendarIcon = () => (
   </svg>
 );
 
+const MENU = [
+  ["Home", "#hero"],
+  ["Treatments", "#treatments"],
+  ["The experience", "#experience"],
+  ["Meet the specialists", "#specialists"],
+  ["Patient stories", "#stories"],
+  ["Membership & pricing", "#pricing"],
+  ["Questions", "#faq"],
+  ["Book an appointment", "#book"],
+] as const;
+
 export function Nav({ treatments }: { treatments: { title: string; from: string }[] }) {
   const [scrolled, setScrolled] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
+  const [far, setFar] = useState(false);
   const [open, setOpen] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("#hero");
 
   useEffect(() => {
     const on = () => {
       setScrolled(window.scrollY > 24);
-      setPastHero(window.scrollY > window.innerHeight * 0.6);
+      setFar(window.scrollY > window.innerHeight * 0.8);
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
@@ -95,203 +138,166 @@ export function Nav({ treatments }: { treatments: { title: string; from: string 
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
   }, [open]);
 
+  // which section is in view: shown in bold in the menu, like the reference's "HOME"
   useEffect(() => {
+    const linked = new Set<string>(MENU.map(([, h]) => h));
     const spy = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      (es) =>
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const id = `#${e.target.id}`;
+          if (linked.has(id)) setActive(id);
+        }),
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    NAV.forEach(([, h]) => {
-      const el = document.querySelector(h);
-      if (el) spy.observe(el);
-    });
+    document.querySelectorAll("main > section").forEach((el) => spy.observe(el));
     return () => spy.disconnect();
   }, []);
 
-  // is a light (cream) section under the bar? flips the glass tone
-  const [light, setLight] = useState(false);
-  useEffect(() => {
-    const hits = new Set<Element>();
-    const io = new IntersectionObserver(
-      (es) => {
-        es.forEach((e) => (e.isIntersecting ? hits.add(e.target) : hits.delete(e.target)));
-        setLight(hits.size > 0);
-      },
-      { rootMargin: "-36px 0px -94% 0px" },
-    );
-    document.querySelectorAll('[data-nav="light"]').forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  const solid = scrolled || menu;
+  const close = () => setOpen(false);
+  const stagger = (i: number) => ({ transitionDelay: open ? `${120 + i * 45}ms` : "0ms" });
+  const rise = `transition-[opacity,transform] duration-700 ease-out-expo ${open ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`;
 
   return (
     <>
-      <header
-        onMouseLeave={() => setMenu(false)}
-        onKeyDown={(e) => e.key === "Escape" && setMenu(false)}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow,border-color] duration-500 ${
-          solid && !open
-            ? `border-b backdrop-blur-xl backdrop-saturate-150 ${
-                light
-                  ? "border-ink/8 bg-ivory/65 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.7)]"
-                  : "border-white/10 bg-[#07110f]/45 text-ivory shadow-[inset_0_1px_0_rgba(255,255,255,.08)]"
-              }`
-            : "border-b border-transparent text-legible text-ivory"
-        }`}
-      >
-        {/* main row */}
-        <div className="mx-auto grid h-16 max-w-[1320px] grid-cols-[1fr_auto] items-center px-5 md:px-8 lg:h-[72px] lg:grid-cols-[1fr_auto_1fr]">
-          <Logo className="justify-self-start" />
-
-          <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
-            <a
-              href="#treatments"
-              aria-current={active === "#treatments"}
-              aria-expanded={menu}
-              aria-haspopup="true"
-              onMouseEnter={() => setMenu(true)}
-              onFocus={() => setMenu(true)}
-              className="nav-link inline-flex items-center gap-1.5"
-            >
-              Treatments
-              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className={`transition-transform duration-300 ${menu ? "rotate-180" : ""}`}>
-                <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-              </svg>
-            </a>
-            {NAV.slice(1).map(([l, h]) => (
-              <a key={h} href={h} aria-current={active === h} onMouseEnter={() => setMenu(false)} className="nav-link">
-                {l}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center justify-self-end gap-3 lg:gap-5">
-            <a href="tel:+15125550142" className="group hidden items-center gap-3 xl:flex">
+      {/* overlay navigation: no bar, just the logo (over the hero) and one outlined button box */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+        <div className="flex items-start justify-between px-4 pt-4 md:px-6 md:pt-5">
+          <Logo
+            className={`text-legible pointer-events-auto mt-2.5 text-ivory transition-opacity duration-500 md:mt-3.5 ${
+              scrolled && !open ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
+          />
+          <div className="pointer-events-auto flex border border-ivory/75 bg-[#07110f]/80 text-ivory shadow-[0_0_0_1px_rgba(4,26,23,.35),0_10px_30px_-12px_rgba(0,0,0,.4)] backdrop-blur-sm">
+            {/* our pieces, inside the reference's divided outline */}
+            <a href="tel:+15125550142" className="group hidden h-12 items-center gap-3 px-5 transition-colors hover:bg-ivory/10 md:h-14 xl:flex">
               <PhoneIcon size={18} />
               <span className="leading-tight">
                 <span className="block text-[0.7rem] tracking-wide opacity-65">Call us today</span>
-                <span className="block text-[0.95rem] font-medium tabular-nums underline-offset-4 group-hover:underline">(512) 555-0142</span>
+                <span className="block text-[0.95rem] font-medium tabular-nums">(512) 555-0142</span>
               </span>
             </a>
-            <span aria-hidden className="hidden h-8 w-px bg-current opacity-20 xl:block" />
-            <a href="tel:+15125550142" aria-label="Call the studio" className="nav-icon grid size-10 place-items-center rounded-sm lg:hidden">
-              <PhoneIcon />
+            <a
+              href="tel:+15125550142"
+              aria-label="Call the studio"
+              className="grid size-12 place-items-center transition-colors hover:bg-ivory/10 md:size-14 xl:hidden"
+            >
+              <PhoneIcon size={18} />
             </a>
             <a
               href="#book"
-              className={`hidden h-11 items-center gap-2.5 rounded-sm px-5 text-[0.88rem] font-medium [text-shadow:none] shadow-sm transition duration-300 hover:-translate-y-px hover:shadow-md sm:inline-flex ${
-                solid && light ? "bg-teal text-ivory hover:bg-teal-800" : "bg-ivory text-ink hover:bg-white"
-              }`}
+              onClick={close}
+              className="hidden h-12 items-center gap-2.5 border-l border-ivory/75 px-6 text-[0.9rem] font-medium transition-colors hover:bg-ivory/10 sm:flex md:h-14"
             >
               <CalendarIcon />
               Book appointment
             </a>
-            <MenuButton open={open} onClick={() => setOpen(!open)} className="lg:hidden" />
-          </div>
-        </div>
-
-        {/* treatments menu */}
-        <div
-          onMouseEnter={() => setMenu(true)}
-          className={`absolute top-full left-1/2 hidden w-[700px] -translate-x-1/2 pt-2 transition-all duration-300 ease-out-expo lg:block ${
-            menu ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
-          }`}
-        >
-          <div className="grid grid-cols-[1fr_236px] gap-3 rounded-2xl border border-ink/8 bg-ivory p-3 text-ink [text-shadow:none] shadow-[0_24px_60px_-20px_rgba(14,11,9,.35)]">
-            <ul className="py-1">
-              {treatments.map((x) => (
-                <li key={x.title}>
-                  <a
-                    href="#treatments"
-                    onClick={() => setMenu(false)}
-                    className="nav-item group flex h-11 items-center justify-between gap-6 rounded-xl px-3.5"
-                  >
-                    <span className="text-[0.92rem]">{x.title}</span>
-                    <span className="flex items-center gap-3 text-xs whitespace-nowrap text-ink/55 tabular-nums">
-                      from {x.from}
-                      <span aria-hidden className="-translate-x-1 text-teal opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100">→</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <a
-              href="tel:+15125550142"
-              onClick={() => setMenu(false)}
-              className="group relative flex flex-col justify-end overflow-hidden rounded-xl p-5 text-ivory"
-            >
-              <Image src={MENU_IMG} alt="" fill sizes="236px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute inset-0 bg-gradient-to-t from-teal-950/95 via-teal-950/55 to-teal-950/10" />
-              <span className="relative text-[1.05rem] leading-tight font-medium">Dental emergency?</span>
-              <span className="relative mt-1.5 text-[0.8rem] leading-snug text-ivory/80">Same-day slots every weekday, and a clinician on call after hours.</span>
-              <span className="relative mt-4 inline-flex items-center gap-2 self-start rounded-sm bg-ivory px-3.5 py-2 text-[0.8rem] font-medium text-ink">
-                <PhoneIcon size={13} /> Call now
-              </span>
-            </a>
+            <MenuButton open={open} onClick={() => setOpen(!open)} />
           </div>
         </div>
       </header>
 
-      {/* mobile sheet */}
+      {/* back to top: appears once the hero is behind you, styled like the nav box */}
+      <button
+        type="button"
+        aria-label="Back to top"
+        tabIndex={far && !open ? 0 : -1}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className={`fixed right-4 bottom-4 z-40 grid size-12 place-items-center border border-ivory/75 bg-[#07110f]/80 text-ivory shadow-[0_0_0_1px_rgba(4,26,23,.35),0_10px_30px_-12px_rgba(0,0,0,.4)] backdrop-blur-sm transition-[opacity,transform,background-color] duration-500 ease-out-expo hover:bg-[#0f2420]/90 md:right-6 md:bottom-6 md:size-14 ${
+          far && !open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+        }`}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </button>
+
+      {/* full-screen menu */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col bg-teal-950 px-6 pt-28 pb-10 text-ivory transition-opacity duration-500 lg:hidden ${
+        aria-hidden={!open}
+        className={`fixed inset-0 z-40 overflow-y-auto bg-teal-950 text-ivory transition-opacity duration-500 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <nav className="flex flex-col">
-          {[...NAV, ["Book appointment", "#book"] as const].map(([l, h], i) => (
-            <a
-              key={h}
-              href={h}
-              onClick={() => setOpen(false)}
-              style={{ transitionDelay: open ? `${80 + i * 60}ms` : "0ms" }}
-              className={`border-b border-ivory/10 py-4 text-3xl tracking-tight transition-all duration-700 ease-out-expo ${
-                open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-              }`}
-            >
-              {l}
-            </a>
-          ))}
-        </nav>
-        <div className="mt-auto space-y-1 text-sm text-ivory/60">
-          <p>1180 Rosewood Ave, Austin TX · Mon–Fri 8am–6pm</p>
-          <a href="tel:+15125550142" className="block text-lg text-ivory">
-            (512) 555-0142
-          </a>
-        </div>
-      </div>
+        <div className="mx-auto grid min-h-full max-w-[1320px] gap-14 px-5 pt-28 pb-12 md:px-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20 lg:pt-36">
+          <nav aria-label="Main menu" className="flex flex-col gap-1 lg:gap-2">
+            {MENU.map(([label, href], i) => (
+              <a
+                key={href}
+                href={href}
+                onClick={close}
+                tabIndex={open ? 0 : -1}
+                aria-current={active === href ? "true" : undefined}
+                style={stagger(i)}
+                className={`group py-1 text-[clamp(1.5rem,3.1vw,2.5rem)] leading-tight tracking-[0.12em] uppercase ${rise} ${
+                  active === href ? "font-semibold" : "font-normal text-ivory/85 hover:text-ivory"
+                }`}
+              >
+                <span className="relative">
+                  {label}
+                  <span aria-hidden className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-out-expo group-hover:scale-x-100" />
+                </span>
+              </a>
+            ))}
+          </nav>
 
-      {/* mobile sticky booking bar */}
-      <div
-        className={`fixed inset-x-3 bottom-3 z-40 transition-all duration-700 ease-out-expo lg:hidden ${
-          pastHero && !open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"
-        }`}
-      >
-        <a
-          href="#book"
-          className="flex h-14 items-center justify-between rounded-sm bg-ivory pr-1.5 pl-6 font-medium text-ink shadow-[0_12px_32px_-8px_rgba(0,0,0,.35)]"
-        >
-          Book appointment
-          <span className="grid size-11 place-items-center rounded-sm bg-teal text-ivory">→</span>
-        </a>
+          <div className="flex flex-col gap-12 lg:pt-3">
+            <div style={stagger(MENU.length)} className={rise}>
+              <p className="text-[clamp(1.3rem,2.2vw,1.9rem)] font-semibold tracking-[0.1em] text-gold uppercase">Treatments</p>
+              <ul className="mt-5 grid max-w-md gap-y-2.5">
+                {treatments.map((t) => (
+                  <li key={t.title}>
+                    <a href="#treatments" onClick={close} tabIndex={open ? 0 : -1} className="flex items-baseline justify-between gap-4 text-ivory/85 hover:text-ivory">
+                      <span>{t.title}</span>
+                      <span className="shrink-0 text-sm whitespace-nowrap text-ivory/50 tabular-nums">from {t.from}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div style={stagger(MENU.length + 1)} className={rise}>
+              <p className="text-[clamp(1.3rem,2.2vw,1.9rem)] font-semibold tracking-[0.1em] text-gold uppercase">Visit the studio</p>
+              <div className="mt-5 grid gap-6 text-ivory/85 sm:grid-cols-2">
+                <p className="leading-relaxed">
+                  1180 Rosewood Ave
+                  <br />
+                  Austin, TX 78702
+                </p>
+                <p className="leading-relaxed tabular-nums">
+                  Mon–Fri 8:00–18:00
+                  <br />
+                  Sat 9:00–14:00
+                </p>
+                <a href="tel:+15125550142" tabIndex={open ? 0 : -1} className="text-2xl tracking-tight text-ivory tabular-nums hover:text-mint sm:col-span-2">
+                  (512) 555-0142
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );
 }
 
-function MenuButton({ open, onClick, className = "" }: { open: boolean; onClick: () => void; className?: string }) {
+function MenuButton({ open, onClick }: { open: boolean; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
-      className={`nav-icon relative z-[60] grid size-10 place-items-center rounded-sm ${className}`}
+      className="grid size-12 place-items-center border-l border-ivory/75 transition-colors hover:bg-ivory/10 md:size-14"
     >
-      <span className="relative block h-3 w-5">
-        <span className={`absolute left-0 h-px w-full bg-current transition-all duration-500 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-        <span className={`absolute left-0 h-px w-full bg-current transition-all duration-500 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+      <span className="relative block h-4 w-7">
+        <span className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-500 ${open ? "top-[7px] rotate-45" : "top-0"}`} />
+        <span className={`absolute top-[7px] left-0 h-[2px] w-full rounded-full bg-current transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`} />
+        <span className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-500 ${open ? "top-[7px] -rotate-45" : "top-[14px]"}`} />
       </span>
     </button>
   );
@@ -367,8 +373,8 @@ export function HeroSlides({ slides }: { slides: Slide[] }) {
   }, [i, slides.length]);
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-[56svh] overflow-hidden [container-type:size] lg:h-full">
-      <div className={`${BOX} [mask-image:linear-gradient(to_bottom,#000_90%,transparent)]`}>
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-[calc(58svh+9rem)] overflow-hidden [container-type:size] lg:h-full">
+      <div className={BOX}>
         {slides.map((s, n) => (
           <Image
             key={s.src}
@@ -388,7 +394,7 @@ export function HeroSlides({ slides }: { slides: Slide[] }) {
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,26,23,.35)_0%,rgba(4,26,23,.06)_32%,transparent_55%,transparent_70%,rgba(4,26,23,.3)_100%)]" />
       <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-teal-950/45 via-teal-950/15 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(45%_40%_at_0%_0%,rgba(4,26,23,.45),transparent),radial-gradient(45%_40%_at_100%_0%,rgba(4,26,23,.45),transparent)]" />
-      <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-teal-950/50 via-teal-950/5 to-transparent lg:h-[18%]" />
+      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-teal-950 from-[12%] via-teal-950/60 to-transparent lg:h-[18%] lg:from-teal-950/50 lg:from-0% lg:via-teal-950/5" />
 
     </div>
   );
@@ -466,90 +472,113 @@ export function DoctorRail({ doctors }: { doctors: Doctor[] }) {
   );
 }
 
-/* ---------- Treatments: editorial index + crossfading image ---------- */
-export function Treatments({ items }: { items: Treatment[] }) {
+/* ---------- Treatments: one screen. All six rows are always visible (one line each, fixed height);
+   hovering or clicking a row swaps the preview and its details on the right. Nothing expands,
+   so the section never changes height. ---------- */
+export function Treatments({ items, children }: { items: Treatment[]; children: ReactNode }) {
   const [a, setA] = useState(0);
+  const t = items[a];
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-      <ol className="border-t border-ink/15">
-        {items.map((t, n) => {
-          const on = a === n;
-          return (
-            <li key={t.title} className="border-b border-ink/15">
-              <button
-                onClick={() => setA(n)}
-                onMouseEnter={() => matchMedia("(hover:hover)").matches && setA(n)}
-                aria-expanded={on}
-                className="group flex w-full items-baseline gap-5 py-6 text-left md:py-7"
-              >
-                <span className={`w-8 text-xs tabular-nums transition-colors ${on ? "text-teal" : "text-ink/40"}`}>
-                  {String(n + 1).padStart(2, "0")}
-                </span>
-                <span
-                  className={`flex-1 text-[clamp(1.6rem,3.2vw,2.6rem)] leading-none tracking-[-0.03em] transition-all duration-500 ${
-                    on ? "translate-x-2 text-ink" : "text-ink/45 group-hover:text-ink/70"
-                  }`}
-                >
-                  {t.title}
-                </span>
-                <span
-                  className={`grid size-9 shrink-0 place-items-center rounded-sm border transition-all duration-500 ${
-                    on ? "rotate-45 border-teal bg-teal text-ivory" : "border-ink/20 text-ink/50"
-                  }`}
-                  aria-hidden
-                >
-                  +
-                </span>
-              </button>
-              <div
-                className={`grid transition-[grid-template-rows] duration-700 ease-out-expo ${
-                  on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="pb-8 pl-13">
-                    <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-2xl lg:hidden">
-                      <Image src={t.img} alt="" fill sizes="100vw" className="photo object-cover" />
-                    </div>
-                    <p className="max-w-md text-[0.98rem] leading-relaxed text-ink/70">{t.body}</p>
-                    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-                      <span>
-                        <span className="text-ink/45">From </span>
-                        {t.from}
-                      </span>
-                      <span>
-                        <span className="text-ink/45">Chair time </span>
-                        {t.time}
-                      </span>
-                      <a href="#book" className="ml-auto font-medium text-teal underline-offset-4 hover:underline">
-                        Book consult →
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:h-full lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div className="flex min-w-0 flex-col lg:justify-center">
+        {children}
 
-      <div className="relative hidden lg:block">
-        <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[28px] bg-bone">
-          {items.map((t, n) => (
-            <Image
-              key={t.title}
-              src={t.img}
-              alt={t.title}
-              fill
-              sizes="(min-width:1024px) 40vw, 100vw"
-              className={`photo object-cover transition-all duration-[1200ms] ease-out-expo ${
-                a === n ? "scale-100 opacity-100" : "scale-105 opacity-0"
-              }`}
-            />
+        {/* phones: swipeable cards, each one carries its own photo and details */}
+        <div
+          aria-label="Treatments"
+          className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 md:scroll-px-10 [scrollbar-width:none] md:-mx-10 md:px-10 lg:hidden [&::-webkit-scrollbar]:hidden"
+        >
+          {items.map((x, n) => (
+            <article
+              key={x.title}
+              data-reveal
+              style={{ ["--d" as string]: `${200 + n * 60}ms` }}
+              className="w-[80vw] max-w-[22rem] shrink-0 snap-start bg-white/70"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-bone">
+                <Image src={x.img} alt={x.title} fill sizes="80vw" className="object-cover" />
+              </div>
+              <div className="p-5">
+                <h3 className="text-xl tracking-tight">{x.title}</h3>
+                <p className="mt-1 text-sm text-ink/60 tabular-nums">
+                  From <span className="text-teal">{x.from}</span> · {x.time}
+                </p>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/80">{x.body}</p>
+                <a href="#book" className="mt-4 inline-flex items-center gap-2 border-b border-current pb-0.5 text-sm font-medium text-teal">
+                  Book consult <span aria-hidden>→</span>
+                </a>
+              </div>
+            </article>
           ))}
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/0 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-8 text-ivory">
-            <p className="max-w-xs text-2xl leading-tight tracking-tight">{items[a].title}</p>
+        </div>
+        <p className="mt-3 text-sm text-ink/50 lg:hidden" aria-hidden>
+          Swipe to see all six →
+        </p>
+
+        <ul className="mt-8 hidden border-t border-ink/15 lg:mt-[3svh] lg:block">
+          {items.map((x, n) => {
+            const on = a === n;
+            return (
+              <li key={x.title} data-reveal style={{ ["--d" as string]: `${200 + n * 60}ms` }}>
+                <button
+                  onClick={() => setA(n)}
+                  onMouseEnter={() => setA(n)}
+                  onFocus={() => setA(n)}
+                  aria-pressed={on}
+                  className="group flex w-full items-center justify-between gap-6 border-b border-ink/15 py-3.5 text-left lg:py-[min(1rem,1.7svh)]"
+                >
+                  <span
+                    className={`flex items-center text-[clamp(1.15rem,1.7vw,1.55rem)] tracking-tight transition-colors duration-300 ${
+                      on ? "text-ink" : "text-ink/45 group-hover:text-ink/75"
+                    }`}
+                  >
+                    <span aria-hidden className={`mr-3 h-px bg-teal transition-[width] duration-500 ease-out-expo ${on ? "w-8" : "w-0"}`} />
+                    {x.title}
+                  </span>
+                  <span className={`shrink-0 text-sm whitespace-nowrap tabular-nums transition-colors ${on ? "text-teal" : "text-ink/50"}`}>from {x.from}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div
+        data-reveal="open"
+        style={{ ["--d" as string]: "200ms", ["--cover" as string]: "var(--color-ivory)" }}
+        className="relative hidden overflow-hidden bg-bone text-ivory lg:block lg:h-full"
+      >
+        {items.map((x, n) => (
+          <Image
+            key={x.title}
+            src={x.img}
+            alt={n === a ? x.title : ""}
+            fill
+            sizes="(min-width:1024px) 55vw, 100vw"
+            className={`object-cover transition-[opacity,transform] duration-700 ease-out-expo ${
+              a === n ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+        <div key={a} className="hero-in absolute inset-x-0 bottom-0 p-6 md:p-10" style={{ animationDuration: "0.6s" }}>
+          <h3 className="text-[clamp(1.5rem,2.2vw,2.1rem)] leading-tight font-normal tracking-[0.08em] uppercase">{t.title}</h3>
+          <p className="mt-3 max-w-lg leading-relaxed text-ivory/85">{t.body}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+            <span>
+              <span className="text-ivory/60">From </span>
+              {t.from}
+            </span>
+            <span>
+              <span className="text-ivory/60">Chair time </span>
+              {t.time}
+            </span>
+            <a
+              href="#book"
+              className="ml-auto inline-flex items-center gap-3 rounded-sm border border-gold/70 px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase transition-colors hover:bg-ivory hover:text-ink"
+            >
+              Book consult <span aria-hidden>→</span>
+            </a>
           </div>
         </div>
       </div>
@@ -566,30 +595,40 @@ export function Testimonials({ items }: { items: Review[] }) {
     const id = setTimeout(() => setI((v) => (v + 1) % items.length), 7000);
     return () => clearTimeout(id);
   }, [i, paused, items.length]);
-  const r = items[i];
   return (
     <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="grid items-end gap-10 lg:grid-cols-[1fr_280px]">
-        <blockquote key={i} className="hero-in" aria-live="polite">
-          <p className="text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.12] tracking-[-0.02em] text-ivory">
-            <span className="serif-i text-mint">“</span>
-            {r.quote}
-            <span className="serif-i text-mint">”</span>
-          </p>
-          <footer className="mt-10 flex items-center gap-4">
-            <span className="relative size-14 overflow-hidden rounded-full">
-              <Image src={r.img} alt="" fill sizes="56px" className="object-cover" />
-            </span>
-            <span>
-              <span className="block font-medium">{r.name}</span>
-              <span className="text-sm text-ivory/55">{r.tag}</span>
-            </span>
-            <span className="ml-auto text-mint" aria-label="5 out of 5 stars">
-              ★★★★★
-            </span>
-          </footer>
-        </blockquote>
-        <div className="flex items-center gap-3 lg:justify-end">
+        <div className="grid" aria-live="polite">
+          {items.map((q, n) => (
+            <blockquote
+              key={q.name}
+              aria-hidden={n !== i}
+              className={`[grid-area:1/1] transition-[opacity,transform] duration-700 ease-out-expo ${
+                n === i ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+              }`}
+            >
+
+            <p className="text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.12] tracking-[-0.02em] text-ivory">
+              <span className="serif-i text-mint">“</span>
+              {q.quote}
+              <span className="serif-i text-mint">”</span>
+            </p>
+            <footer className="mt-10 flex items-center gap-4">
+              <span className="relative size-14 overflow-hidden rounded-full">
+                <Image src={q.img} alt="" fill sizes="56px" className="object-cover" />
+              </span>
+              <span>
+                <span className="block font-medium">{q.name}</span>
+                <span className="text-sm text-ivory/55">{q.tag}</span>
+              </span>
+              <span className="ml-auto text-mint" aria-label="5 out of 5 stars">
+                ★★★★★
+              </span>
+            </footer>
+            </blockquote>
+          ))}
+        </div>
+        <div className="flex items-center justify-center gap-3 lg:justify-end">
           <button
             onClick={() => setI((i - 1 + items.length) % items.length)}
             aria-label="Previous story"
@@ -737,7 +776,12 @@ export function BookingForm({ treatments }: { treatments: Choice[] }) {
             })}
           </div>
         ) : (
-          <input type="date" name="day" required className={`${input} mt-4`} onChange={(e) => setDay(e.target.value)} />
+          // placeholder tiles hold the grid's exact height until the dates are computed
+          <div aria-hidden className="mt-4 grid grid-cols-5 gap-2">
+            {Array.from({ length: 10 }, (_, k) => (
+              <span key={k} className="h-[6.25rem] rounded-sm border border-ink/12 bg-white" />
+            ))}
+          </div>
         )}
       </fieldset>
 

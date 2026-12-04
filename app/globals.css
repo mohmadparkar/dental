@@ -41,47 +41,11 @@ body {
 /* readable type over photography: soft wide shadow instead of a heavy overlay */
 .text-legible {
   text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 2px 24px rgba(0, 0, 0, 0.38);
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 2px 12px rgba(0, 0, 0, 0.3);
 }
 
 /* ---------- header ---------- */
-.nav-link {
-  position: relative;
-  padding: 6px 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  opacity: 0.85;
-  transition: opacity 0.3s;
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1.5px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s var(--ease-out-expo);
-}
-.nav-link:hover,
-.nav-link[aria-current="true"],
-.nav-link[aria-expanded="true"] {
-  opacity: 1;
-}
-.nav-link:hover::after,
-.nav-link[aria-current="true"]::after,
-.nav-link[aria-expanded="true"]::after {
-  transform: scaleX(1);
-}
-.nav-item {
-  transition: background 0.25s;
-}
-.nav-item:hover {
-  background: color-mix(in srgb, currentColor 6%, transparent);
-}
 .nav-icon {
   border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   transition: background 0.3s, border-color 0.3s;
@@ -95,16 +59,6 @@ body {
   font-weight: 400;
   letter-spacing: -0.01em;
 }
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 /* warm, unified photography */
 .photo {
   filter: saturate(0.7) contrast(1.04);
@@ -125,6 +79,12 @@ body {
   background-image:
     radial-gradient(ellipse 46% 58% at 54% 52%, rgba(23, 107, 97, 0.92) 0%, rgba(10, 58, 52, 0.72) 44%, rgba(4, 26, 23, 0.96) 82%),
     linear-gradient(125deg, #0d4b44 0%, #072b27 52%, #031412 100%);
+}
+/* phones: flat ground under the hero photo so its fade has no glow band beneath it */
+@media (max-width: 1023.98px) {
+  #hero.hero {
+    background-image: none;
+  }
 }
 .hero-in {
   animation: rise 1.2s var(--ease-out-expo) both;
@@ -166,27 +126,128 @@ body {
 /* ---------- reveal on scroll (only once JS is ready, so no-JS still shows content) ---------- */
 .motion-ready [data-reveal] {
   transition:
-    opacity 1.1s var(--ease-out-expo),
-    transform 1.1s var(--ease-out-expo);
-  transition-delay: var(--d, 0ms);
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0ms) * 0.5);
 }
 .motion-ready [data-reveal]:not(.is-in) {
   opacity: 0;
-  transform: translateY(32px);
+  transform: translate3d(0, 24px, 0);
 }
 .motion-ready [data-reveal="fade"]:not(.is-in) {
   transform: none;
 }
-.motion-ready [data-reveal="clip"] {
-  transition: clip-path 1.4s var(--ease-out-expo);
+/* ---------- reveal choreography ---------- */
+/* rise: text slides up out of its own mask */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
 }
-.motion-ready [data-reveal="clip"]:not(.is-in) {
+/* the trigger sits on the mask (the clipped child would never count as visible) */
+.motion-ready .mask[data-reveal="rise"]:not(.is-in) {
   opacity: 1;
   transform: none;
-  clip-path: inset(100% 0 0 0);
 }
-.motion-ready [data-reveal="clip"].is-in {
-  clip-path: inset(0 0 0 0);
+.motion-ready .mask[data-reveal="rise"] > * {
+  display: block;
+  transition: transform 0.85s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0ms) * 0.5);
+}
+.motion-ready .mask[data-reveal="rise"]:not(.is-in) > * {
+  transform: translateY(110%);
+}
+/* gold lines that draw themselves */
+.motion-ready [data-reveal="line-y"],
+.motion-ready [data-reveal="line-x"] {
+  transition: transform 0.7s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0ms) * 0.5);
+}
+.motion-ready [data-reveal="line-y"] {
+  transform-origin: top;
+}
+.motion-ready [data-reveal="line-x"] {
+  transform-origin: left;
+}
+.motion-ready [data-reveal="line-y"]:not(.is-in) {
+  opacity: 1;
+  transform: scaleY(0);
+}
+.motion-ready [data-reveal="line-x"]:not(.is-in) {
+  opacity: 1;
+  transform: scaleX(0);
+}
+/* slide: the big vertical word drifts in from the side */
+.motion-ready [data-reveal="slide"]:not(.is-in) {
+  transform: translate3d(40px, 0, 0);
+}
+/* wipe / open: a cover panel in the section's colour slides away. Transform-only, so the GPU
+   does it; animating clip-path forced a full repaint of the photo every frame (Safari stutter).
+   --cover is set per section where the ground is not the default teal. */
+.motion-ready [data-reveal="wipe"],
+.motion-ready [data-reveal="open"] {
+  opacity: 1;
+  transform: none;
+}
+.motion-ready [data-reveal="wipe"]::after,
+.motion-ready [data-reveal="open"]::before,
+.motion-ready [data-reveal="open"]::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  background: var(--cover, var(--color-teal-950));
+  pointer-events: none;
+  transition: transform 0.95s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0ms) * 0.5);
+  will-change: transform;
+}
+.motion-ready [data-reveal="wipe"]::after {
+  inset: -1px;
+  transform-origin: right;
+}
+.motion-ready [data-reveal="open"]::before {
+  inset: -1px -1px 50% -1px;
+  transform-origin: top;
+}
+.motion-ready [data-reveal="open"]::after {
+  inset: 50% -1px -1px -1px;
+  transform-origin: bottom;
+}
+.motion-ready [data-reveal="wipe"].is-in::after {
+  transform: scaleX(0);
+}
+.motion-ready [data-reveal="open"].is-in::before,
+.motion-ready [data-reveal="open"].is-in::after {
+  transform: scaleY(0);
+}
+/* the photo underneath settles from a slight zoom (transform only) */
+.motion-ready [data-reveal="wipe"] img,
+.motion-ready [data-reveal="open"] img {
+  transition: transform 1.3s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0ms) * 0.5);
+}
+.motion-ready [data-reveal="wipe"]:not(.is-in) img,
+.motion-ready [data-reveal="open"]:not(.is-in) img {
+  transform: scale(1.1);
+}
+/* scroll-linked parallax: runs on the compositor via scroll-driven animations, no JS per frame.
+   Browsers without support simply show the photo still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parallax img {
+      animation: parallax linear both;
+      animation-timeline: view();
+      will-change: transform;
+    }
+    @keyframes parallax {
+      from {
+        transform: translate3d(0, -7%, 0) scale(1.16);
+      }
+      to {
+        transform: translate3d(0, 7%, 0) scale(1.16);
+      }
+    }
+  }
 }
 
 /* ---------- faq ---------- */
