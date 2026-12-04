@@ -1,0 +1,3901 @@
+{
+ "url": "http://localhost:3000/#book",
+ "at": "2026-12-04T06:46:53.646Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    1,
+    0.28,
+    0.7,
+    0.97,
+    1,
+    1,
+    1,
+    0.99,
+    1,
+    1,
+    1,
+    0.73
+   ],
+   "motion": {
+    "elements": 63,
+    "css": 11,
+    "transitions": 51,
+    "scripted": 1,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 11025,
+     "screens": 12.3,
+     "words": 1135,
+     "img": 35,
+     "video": 0,
+     "canvas": 0,
+     "svg": 7,
+     "sections": 10,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 25,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph",
+      "image?url=%2Fhero%2F1-lady.jpg&w=1920&q=75",
+      "image?url=%2Fhero%2F2-man.jpg&w=1920&q=75",
+      "image?url=%2Fhero%2F3-smile.jpg&w=1920&q=75",
+      "image?url=%2Fhero%2F4-teeth.jpg&w=1920&q=75",
+      "image?url=%2Fhero%2F5-teeth.jpg&w=1920&q=75",
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph",
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [
+      "★",
+      "✦",
+      "✓"
+     ]
+    },
+    "hero": {
+     "text": "Wellness & Aesthetic",
+     "words": 3,
+     "chars": 20,
+     "lines": 1,
+     "size": 72,
+     "vw": 5,
+     "font": "Geist",
+     "weight": 400,
+     "tracking": -0.035,
+     "leading": 1.02,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.62,
+     "top": 621,
+     "tag": "span",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Total Oral Wellness & Aesthetic Dentistry Services",
+     "words": 7,
+     "lines": 1,
+     "size": 16,
+     "font": "Geist"
+    },
+    "headings": [
+     {
+      "text": "Total Oral",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 72,
+      "vw": 5,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 548,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Wellness & Aesthetic",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 72,
+      "vw": 5,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.62,
+      "top": 621,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Dentistry Services",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 72,
+      "vw": 5,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.62,
+      "top": 694,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "A dental visit should feel less like an appointment — and more like being looked after.",
+      "words": 16,
+      "chars": 87,
+      "lines": 3,
+      "size": 69.1,
+      "vw": 4.8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.7,
+      "top": 1174,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "15",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.16,
+      "top": 1665,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "12k+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.16,
+      "top": 1665,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "4.9",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.16,
+      "top": 1814,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "98%",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.16,
+      "top": 1814,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "Every treatment, considered.",
+      "words": 3,
+      "chars": 28,
+      "lines": 2,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 2239,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Preventive care",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 2.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2514,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Dental implants",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 2.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2767,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Clear aligners",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 2.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2872,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Veneers & smile design",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 2.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2977,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Whitening",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 2.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 3082,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Emergency dentistry",
+      "words": 2,
+      "chars": 19,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 2.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 3187,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Your first visit, step by step.",
+      "words": 6,
+      "chars": 31,
+      "lines": 2,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 3552,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 3843,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "02",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 3843,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "03",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.02,
+      "top": 3843,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "04",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.02,
+      "top": 3843,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "PRECISION",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 187.2,
+      "vw": 13,
+      "font": "Geist",
+      "weight": 600,
+      "tracking": -0.02,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.13,
+      "top": 4381,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Seen in 3D. Placed with precision.",
+      "words": 6,
+      "chars": 34,
+      "lines": 2,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 4525,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Specialists, not generalists.",
+      "words": 3,
+      "chars": 29,
+      "lines": 1,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.61,
+      "top": 5476,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "“One morning appointment and I walked out with a fixed tooth where the gap was. Six months on, nobody can tell which one is the implant — including me.”",
+      "words": 29,
+      "chars": 152,
+      "lines": 5,
+      "size": 51.8,
+      "vw": 3.6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.64,
+      "top": 6584,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Clear fees. No surprises.",
+      "words": 4,
+      "chars": 25,
+      "lines": 1,
+      "size": 86.4,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 7332,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "$49",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 60,
+      "vw": 4.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.07,
+      "top": 7580,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "$29",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 60,
+      "vw": 4.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.07,
+      "top": 7581,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "$129",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 60,
+      "vw": 4.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.09,
+      "top": 7581,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Good to know.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 60.8,
+      "vw": 4.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 8203,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your new smile starts with a conversation.",
+      "words": 7,
+      "chars": 42,
+      "lines": 2,
+      "size": 74.9,
+      "vw": 5.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.57,
+      "top": 8917,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "(512) 555-0142",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 30.4,
+      "vw": 2.1,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.14,
+      "top": 9999,
+      "tag": "a",
+      "kind": "statement"
+     },
+     {
+      "text": "Aurelia",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 345.6,
+      "vw": 24,
+      "font": "Geist",
+      "weight": 500,
+      "tracking": -0.06,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 10668,
+      "gradientText": true,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 32,
+     "maxLines": 5,
+     "over2Lines": 0,
+     "statements": 21,
+     "centered": 1,
+     "medianWords": 2,
+     "mixedFontHeadings": 9
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Geist",
+       "share": 0.98,
+       "mono": false
+      },
+      {
+       "family": "Instrument Serif",
+       "share": 0.02,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      24,
+      30,
+      36,
+      42,
+      52,
+      60,
+      61,
+      64,
+      69,
+      72,
+      75,
+      86,
+      187,
+      346
+     ],
+     "sizeCount": 24,
+     "notLoaded": [],
+     "body": {
+      "font": "Geist",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 17.2
+     },
+     "measureChars": 84,
+     "max": {
+      "size": 345.6,
+      "vw": 24,
+      "font": "Geist",
+      "text": "Aurelia"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.04,
+     "smallText": 18
+    },
+    "eyebrows": [
+     {
+      "text": "Google reviews",
+      "above": "Wellness & Aesthetic",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13.6,
+      "top": 588
+     },
+     {
+      "text": "$145",
+      "above": "Dental implants",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 2686
+     },
+     {
+      "text": "$3,200",
+      "above": "Veneers & smile design",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 2940
+     },
+     {
+      "text": "$3,900",
+      "above": "Whitening",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 3045
+     },
+     {
+      "text": "$1,450 / tooth",
+      "above": "Emergency dentistry",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 3150
+     },
+     {
+      "text": "Call the studio",
+      "above": "(512) 555-0142",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 9976
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 12,
+      "top": 2537
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 2790
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 2895
+     },
+     {
+      "text": "04",
+      "size": 12,
+      "top": 3000
+     },
+     {
+      "text": "05",
+      "size": 12,
+      "top": 3105
+     },
+     {
+      "text": "06",
+      "size": 12,
+      "top": 3210
+     },
+     {
+      "text": "01",
+      "size": 36,
+      "top": 3843
+     },
+     {
+      "text": "02",
+      "size": 36,
+      "top": 3843
+     },
+     {
+      "text": "03",
+      "size": 36,
+      "top": 3843
+     },
+     {
+      "text": "04",
+      "size": 36,
+      "top": 3843
+     }
+    ],
+    "color": {
+     "bodyBg": "#0e0b09",
+     "bodyBgHsl": {
+      "h": 24,
+      "s": 0.22,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#041a17",
+       "top": 0,
+       "hsl": {
+        "h": 172,
+        "s": 0.73,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#0e0b09",
+       "top": 982,
+       "hsl": {
+        "h": 24,
+        "s": 0.22,
+        "l": 0.05
+       }
+      },
+      {
+       "color": "#f6efe7",
+       "top": 2095,
+       "hsl": {
+        "h": 32,
+        "s": 0.45,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#17110e",
+       "top": 4381,
+       "hsl": {
+        "h": 20,
+        "s": 0.24,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#ece2d6",
+       "top": 5332,
+       "hsl": {
+        "h": 33,
+        "s": 0.37,
+        "l": 0.88
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#0e0b09",
+       "share": 0.43
+      },
+      {
+       "color": "#f6efe7",
+       "share": 0.4
+      },
+      {
+       "color": "#f7eee8",
+       "share": 0.04
+      },
+      {
+       "color": "#0d0b09",
+       "share": 0.02
+      },
+      {
+       "color": "#176b61",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#f6efe7",
+      "hsl": {
+       "h": 32,
+       "s": 0.45,
+       "l": 0.94
+      },
+      "fg": "#0e0b09"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 1,
+     "radius": 4,
+     "height": 54,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Book appointment"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 3,
+     "shadowOverlay": 1,
+     "shadowSamples": [
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 9,
+     "scrims": 0,
+     "gradientSamples": [
+      "section#hero.hero.grain → radial-gradient(46% 58% at 54% 52%, rgba(23, 107, 97, 0.92) 0%, rgba(10, 58, 52, 0.72) 44%, rgba(4, 26, 23, 0.",
+      "div.absolute.inset-0 → linear-gradient(90deg, rgba(4, 26, 23, 0.35) 0%, rgba(4, 26, 23, 0.06) 32%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0",
+      "div.absolute.inset-x-0 → linear-gradient(oklab(0.198502 -0.0294566 -0.00174622 / 0.45) 0%, oklab(0.198502 -0.0294566 -0.00174622 / 0.15",
+      "div.absolute.inset-0 → radial-gradient(45% 40% at 0px 0px, rgba(4, 26, 23, 0.45), rgba(0, 0, 0, 0)), radial-gradient(45% 40% at 100% "
+     ],
+     "gradientText": 1,
+     "hairlines": 32,
+     "hairlineSamples": [
+      "div.text-legible.relative 1440px",
+      "div.overflow-hidden.border-y 1440px",
+      "dl.grid.grid-cols-2 516px",
+      "div.border-b.border-gold/25 258px",
+      "div.border-b.border-gold/25 258px"
+     ],
+     "outlinedBoxes": 7,
+     "dashed": 0,
+     "blurred": 9,
+     "roundedBoxes": 13,
+     "boxRadius": 24,
+     "squareMedia": 10,
+     "roundedMedia": 14,
+     "mediaRadius": 28,
+     "textShadow": 24,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 568
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3814
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 4756
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 7472
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.91
+     },
+     {
+      "type": "img",
+      "ratio": 0.91
+     },
+     {
+      "type": "img",
+      "ratio": 0.91
+     },
+     {
+      "type": "img",
+      "ratio": 0.91
+     }
+    ],
+    "nav": {
+     "links": 10,
+     "fixed": true,
+     "height": 73,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "geist",
+     "geist fallback",
+     "instrument serif",
+     "__nextjs-geist"
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    1,
+    0.2,
+    0.57,
+    0.84,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 60,
+    "css": 10,
+    "transitions": 49,
+    "scripted": 1,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 14615,
+     "screens": 14.3,
+     "words": 1130,
+     "img": 35,
+     "video": 0,
+     "canvas": 0,
+     "svg": 7,
+     "sections": 10,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 24,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=%2Fhero%2F1-lady.jpg&w=828&q=75",
+      "image?url=%2Fhero%2F2-man.jpg&w=828&q=75",
+      "image?url=%2Fhero%2F3-smile.jpg&w=828&q=75",
+      "image?url=%2Fhero%2F4-teeth.jpg&w=828&q=75",
+      "image?url=%2Fhero%2F5-teeth.jpg&w=828&q=75",
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph",
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph",
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [
+      "★",
+      "✦",
+      "✓"
+     ]
+    },
+    "hero": {
+     "text": "Wellness & Aesthetic",
+     "words": 3,
+     "chars": 20,
+     "lines": 1,
+     "size": 38.4,
+     "vw": 5,
+     "font": "Geist",
+     "weight": 400,
+     "tracking": -0.035,
+     "leading": 1.02,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 557,
+     "tag": "span",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Total Oral Wellness & Aesthetic Dentistry Services",
+     "words": 7,
+     "lines": 1,
+     "size": 16,
+     "font": "Geist"
+    },
+    "headings": [
+     {
+      "text": "Treatments",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 136,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Experience",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 205,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Specialists",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 274,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Pricing",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 343,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Book appointment",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 412,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Total Oral",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 515,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Wellness & Aesthetic",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 557,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Dentistry Services",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 596,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "A dental visit should feel less like an appointment — and more like being looked after.",
+      "words": 16,
+      "chars": 87,
+      "lines": 3,
+      "size": 36.9,
+      "vw": 4.8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.7,
+      "top": 1298,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "15",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 5.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 2209,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "12k+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 5.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.42,
+      "top": 2209,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "4.9",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 5.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 2336,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "98%",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 5.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.42,
+      "top": 2336,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "Every treatment, considered.",
+      "words": 3,
+      "chars": 28,
+      "lines": 3,
+      "size": 46.1,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 2738,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your first visit, step by step.",
+      "words": 6,
+      "chars": 31,
+      "lines": 2,
+      "size": 46.1,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4442,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 4732,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "02",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.04,
+      "top": 4732,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "03",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 5048,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "04",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.04,
+      "top": 5048,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Seen in 3D. Placed with precision.",
+      "words": 6,
+      "chars": 34,
+      "lines": 2,
+      "size": 46.1,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 5752,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Specialists, not generalists.",
+      "words": 3,
+      "chars": 29,
+      "lines": 1,
+      "size": 46.1,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.61,
+      "top": 6624,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Clear fees. No surprises.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 46.1,
+      "vw": 6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 8949,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "$29",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 60,
+      "vw": 7.8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.13,
+      "top": 9202,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "$49",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 60,
+      "vw": 7.8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.13,
+      "top": 9713,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "$129",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 60,
+      "vw": 7.8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.16,
+      "top": 10257,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Good to know.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 35.2,
+      "vw": 4.6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 10848,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your new smile starts with a conversation.",
+      "words": 7,
+      "chars": 42,
+      "lines": 2,
+      "size": 39.9,
+      "vw": 5.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 11718,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "(512) 555-0142",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 30.4,
+      "vw": 4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.27,
+      "top": 12599,
+      "tag": "a",
+      "kind": "statement"
+     },
+     {
+      "text": "Aurelia",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 184.3,
+      "vw": 24,
+      "font": "Geist",
+      "weight": 500,
+      "tracking": -0.06,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 14315,
+      "gradientText": true,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 29,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 14,
+     "centered": 1,
+     "medianWords": 1,
+     "mixedFontHeadings": 8
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Geist",
+       "share": 0.98,
+       "mono": false
+      },
+      {
+       "family": "Instrument Serif",
+       "share": 0.02,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      24,
+      26,
+      28,
+      30,
+      35,
+      36,
+      37,
+      38,
+      40,
+      42,
+      46,
+      60,
+      184
+     ],
+     "sizeCount": 23,
+     "notLoaded": [],
+     "body": {
+      "font": "Geist",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 17.2
+     },
+     "measureChars": 84,
+     "max": {
+      "size": 184.3,
+      "vw": 24,
+      "font": "Geist",
+      "text": "Aurelia"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.04,
+     "smallText": 17
+    },
+    "eyebrows": [
+     {
+      "text": "Google reviews",
+      "above": "Wellness & Aesthetic",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12.5,
+      "top": 538
+     },
+     {
+      "text": "Google reviews",
+      "above": "Dentistry Services",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12.5,
+      "top": 538
+     },
+     {
+      "text": "Call the studio",
+      "above": "(512) 555-0142",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 12576
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 12,
+      "top": 2989
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 3728
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 3821
+     },
+     {
+      "text": "04",
+      "size": 12,
+      "top": 3914
+     },
+     {
+      "text": "05",
+      "size": 12,
+      "top": 4007
+     },
+     {
+      "text": "06",
+      "size": 12,
+      "top": 4100
+     },
+     {
+      "text": "01",
+      "size": 36,
+      "top": 4732
+     },
+     {
+      "text": "02",
+      "size": 36,
+      "top": 4732
+     },
+     {
+      "text": "03",
+      "size": 36,
+      "top": 5048
+     },
+     {
+      "text": "04",
+      "size": 36,
+      "top": 5048
+     }
+    ],
+    "color": {
+     "bodyBg": "#0e0b09",
+     "bodyBgHsl": {
+      "h": 24,
+      "s": 0.22,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#041a17",
+       "top": 0,
+       "hsl": {
+        "h": 172,
+        "s": 0.73,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#0e0b09",
+       "top": 1106,
+       "hsl": {
+        "h": 24,
+        "s": 0.22,
+        "l": 0.05
+       }
+      },
+      {
+       "color": "#f6efe7",
+       "top": 2594,
+       "hsl": {
+        "h": 32,
+        "s": 0.45,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#17110e",
+       "top": 5608,
+       "hsl": {
+        "h": 20,
+        "s": 0.24,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#ece2d6",
+       "top": 6480,
+       "hsl": {
+        "h": 33,
+        "s": 0.37,
+        "l": 0.88
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#0e0b09",
+       "share": 0.44
+      },
+      {
+       "color": "#f6efe7",
+       "share": 0.38
+      },
+      {
+       "color": "#f7eee8",
+       "share": 0.05
+      },
+      {
+       "color": "#0d0b09",
+       "share": 0.02
+      },
+      {
+       "color": "#176b61",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#f6efe7",
+      "hsl": {
+       "h": 32,
+       "s": 0.45,
+       "l": 0.94
+      },
+      "fg": "#0e0b09"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 1,
+     "radius": 4,
+     "height": 54,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Book appointment"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 3,
+     "shadowOverlay": 2,
+     "shadowSamples": [
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 8,
+     "scrims": 0,
+     "gradientSamples": [
+      "section#hero.hero.grain → radial-gradient(46% 58% at 54% 52%, rgba(23, 107, 97, 0.92) 0%, rgba(10, 58, 52, 0.72) 44%, rgba(4, 26, 23, 0.",
+      "div.absolute.inset-0 → linear-gradient(90deg, rgba(4, 26, 23, 0.35) 0%, rgba(4, 26, 23, 0.06) 32%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0",
+      "div.absolute.inset-x-0 → linear-gradient(oklab(0.198502 -0.0294566 -0.00174622 / 0.45) 0%, oklab(0.198502 -0.0294566 -0.00174622 / 0.15",
+      "div.absolute.inset-0 → radial-gradient(45% 40% at 0px 0px, rgba(4, 26, 23, 0.45), rgba(0, 0, 0, 0)), radial-gradient(45% 40% at 100% "
+     ],
+     "gradientText": 1,
+     "hairlines": 35,
+     "hairlineSamples": [
+      "a.border-b.border-ivory/10 720px",
+      "a.border-b.border-ivory/10 720px",
+      "a.border-b.border-ivory/10 720px",
+      "a.border-b.border-ivory/10 720px",
+      "a.border-b.border-ivory/10 720px"
+     ],
+     "outlinedBoxes": 7,
+     "dashed": 0,
+     "blurred": 9,
+     "roundedBoxes": 12,
+     "boxRadius": 24,
+     "squareMedia": 10,
+     "roundedMedia": 11,
+     "mediaRadius": 16,
+     "textShadow": 16,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 667
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 4703
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 5905
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 9093
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.57
+     },
+     {
+      "type": "img",
+      "ratio": 0.57
+     },
+     {
+      "type": "img",
+      "ratio": 0.57
+     },
+     {
+      "type": "img",
+      "ratio": 0.57
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": true,
+     "height": 65,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "geist",
+     "geist fallback",
+     "instrument serif",
+     "__nextjs-geist"
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    1,
+    0.34,
+    0.56,
+    0.84,
+    0.99,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 59,
+    "css": 10,
+    "transitions": 48,
+    "scripted": 1,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 15101,
+     "screens": 17.9,
+     "words": 1128,
+     "img": 35,
+     "video": 0,
+     "canvas": 0,
+     "svg": 7,
+     "sections": 10,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 24,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=%2Fhero%2F1-lady.jpg&w=640&q=75",
+      "image?url=%2Fhero%2F2-man.jpg&w=640&q=75",
+      "image?url=%2Fhero%2F3-smile.jpg&w=640&q=75",
+      "image?url=%2Fhero%2F4-teeth.jpg&w=640&q=75",
+      "image?url=%2Fhero%2F5-teeth.jpg&w=640&q=75",
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph",
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph",
+      "image?url=https%3A%2F%2Fimages.unsplash.com%2Fph"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [
+      "★",
+      "✦",
+      "✓"
+     ]
+    },
+    "hero": {
+     "text": "Wellness & Aesthetic",
+     "words": 3,
+     "chars": 20,
+     "lines": 1,
+     "size": 31.2,
+     "vw": 8,
+     "font": "Geist",
+     "weight": 400,
+     "tracking": -0.035,
+     "leading": 1.02,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 424,
+     "tag": "span",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Total Oral Wellness & Aesthetic Dentistry Services",
+     "words": 7,
+     "lines": 1,
+     "size": 16,
+     "font": "Geist"
+    },
+    "headings": [
+     {
+      "text": "Treatments",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 136,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Experience",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 205,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Specialists",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 274,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Total Oral",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 336,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Pricing",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 343,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Book appointment",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 412,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Wellness & Aesthetic",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 424,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Dentistry Services",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 456,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "A dental visit should feel less like an appointment — and more like being looked after.",
+      "words": 16,
+      "chars": 87,
+      "lines": 4,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1126,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "15",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 1852,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "12k+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.39,
+      "top": 1852,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "4.9",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 1979,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "98%",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.39,
+      "top": 1979,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "Every treatment, considered.",
+      "words": 3,
+      "chars": 28,
+      "lines": 2,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2269,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Preventive care",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 25.6,
+      "vw": 6.6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 2534,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Dental implants",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 25.6,
+      "vw": 6.6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 3090,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Clear aligners",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 25.6,
+      "vw": 6.6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 3175,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Veneers & smile design",
+      "words": 4,
+      "chars": 22,
+      "lines": 2,
+      "size": 25.6,
+      "vw": 6.6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 3260,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Whitening",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 25.6,
+      "vw": 6.6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 3363,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Emergency dentistry",
+      "words": 2,
+      "chars": 19,
+      "lines": 1,
+      "size": 25.6,
+      "vw": 6.6,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 3448,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Your first visit, step by step.",
+      "words": 6,
+      "chars": 31,
+      "lines": 2,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3699,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "01",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.06,
+      "top": 3982,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Welcome & listen",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 4058,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "02",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 4298,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "3D scan & smile design",
+      "words": 5,
+      "chars": 22,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 4374,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "03",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 4614,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Your written plan",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 4690,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "04",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Instrument Serif",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.11,
+      "upper": false,
+      "italic": true,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 4930,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Care that continues",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 5006,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Seen in 3D. Placed with precision.",
+      "words": 6,
+      "chars": 34,
+      "lines": 2,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5580,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Specialists, not generalists.",
+      "words": 3,
+      "chars": 29,
+      "lines": 2,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7162,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Clear fees. No surprises.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 9011,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "$29",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 60,
+      "vw": 15.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.26,
+      "top": 9377,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "$49",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 60,
+      "vw": 15.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.26,
+      "top": 9872,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "$129",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 60,
+      "vw": 15.4,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 10400,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Good to know.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 35.2,
+      "vw": 9,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 10955,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your new smile starts with a conversation.",
+      "words": 7,
+      "chars": 42,
+      "lines": 2,
+      "size": 38.4,
+      "vw": 9.8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 11749,
+      "mixedFonts": [
+       "Geist",
+       "Instrument Serif italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "(512) 555-0142",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 30.4,
+      "vw": 7.8,
+      "font": "Geist",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.54,
+      "top": 12371,
+      "tag": "a",
+      "kind": "statement"
+     },
+     {
+      "text": "Aurelia",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 93.6,
+      "vw": 24,
+      "font": "Geist",
+      "weight": 500,
+      "tracking": -0.06,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 14842,
+      "gradientText": true,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 39,
+     "maxLines": 4,
+     "over2Lines": 0,
+     "statements": 20,
+     "centered": 1,
+     "medianWords": 2,
+     "mixedFontHeadings": 8
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Geist",
+       "share": 0.98,
+       "mono": false
+      },
+      {
+       "family": "Instrument Serif",
+       "share": 0.02,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      24,
+      26,
+      27,
+      30,
+      31,
+      32,
+      35,
+      36,
+      38,
+      42,
+      60,
+      94
+     ],
+     "sizeCount": 23,
+     "notLoaded": [],
+     "body": {
+      "font": "Geist",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 17.2
+     },
+     "measureChars": 44,
+     "max": {
+      "size": 93.6,
+      "vw": 24,
+      "font": "Geist",
+      "text": "Aurelia"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.04,
+     "smallText": 17
+    },
+    "eyebrows": [
+     {
+      "text": "Google reviews",
+      "above": "Wellness & Aesthetic",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12.5,
+      "top": 405
+     },
+     {
+      "text": "Google reviews",
+      "above": "Dentistry Services",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12.5,
+      "top": 405
+     },
+     {
+      "text": "Book consult →",
+      "above": "Your first visit, step by step.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 3627
+     },
+     {
+      "text": "20 min",
+      "above": "Welcome & listen",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3989
+     },
+     {
+      "text": "30 min",
+      "above": "3D scan & smile design",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4305
+     },
+     {
+      "text": "Same day",
+      "above": "Your written plan",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4621
+     },
+     {
+      "text": "Lifelong",
+      "above": "Care that continues",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4937
+     },
+     {
+      "text": "Call the studio",
+      "above": "(512) 555-0142",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 12348
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 12,
+      "top": 2543
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 3099
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 3184
+     },
+     {
+      "text": "04",
+      "size": 12,
+      "top": 3269
+     },
+     {
+      "text": "05",
+      "size": 12,
+      "top": 3372
+     },
+     {
+      "text": "06",
+      "size": 12,
+      "top": 3457
+     },
+     {
+      "text": "01",
+      "size": 36,
+      "top": 3982
+     },
+     {
+      "text": "02",
+      "size": 36,
+      "top": 4298
+     },
+     {
+      "text": "03",
+      "size": 36,
+      "top": 4614
+     },
+     {
+      "text": "04",
+      "size": 36,
+      "top": 4930
+     }
+    ],
+    "color": {
+     "bodyBg": "#0e0b09",
+     "bodyBgHsl": {
+      "h": 24,
+      "s": 0.22,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#041a17",
+       "top": 0,
+       "hsl": {
+        "h": 172,
+        "s": 0.73,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#0e0b09",
+       "top": 998,
+       "hsl": {
+        "h": 24,
+        "s": 0.22,
+        "l": 0.05
+       }
+      },
+      {
+       "color": "#f6efe7",
+       "top": 2173,
+       "hsl": {
+        "h": 32,
+        "s": 0.45,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#17110e",
+       "top": 5484,
+       "hsl": {
+        "h": 20,
+        "s": 0.24,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#ece2d6",
+       "top": 7066,
+       "hsl": {
+        "h": 33,
+        "s": 0.37,
+        "l": 0.88
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#0e0b09",
+       "share": 0.44
+      },
+      {
+       "color": "#f6efe7",
+       "share": 0.39
+      },
+      {
+       "color": "#f7eee8",
+       "share": 0.05
+      },
+      {
+       "color": "#0d0b09",
+       "share": 0.02
+      },
+      {
+       "color": "#176b61",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#f6efe7",
+      "hsl": {
+       "h": 32,
+       "s": 0.45,
+       "l": 0.94
+      },
+      "fg": "#0e0b09"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 0,
+     "radius": 4,
+     "height": 56,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 3,
+     "shadowOverlay": 1,
+     "shadowSamples": [
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 8,
+     "scrims": 0,
+     "gradientSamples": [
+      "section#hero.hero.grain → radial-gradient(46% 58% at 54% 52%, rgba(23, 107, 97, 0.92) 0%, rgba(10, 58, 52, 0.72) 44%, rgba(4, 26, 23, 0.",
+      "div.absolute.inset-0 → linear-gradient(90deg, rgba(4, 26, 23, 0.35) 0%, rgba(4, 26, 23, 0.06) 32%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0",
+      "div.absolute.inset-x-0 → linear-gradient(oklab(0.198502 -0.0294566 -0.00174622 / 0.45) 0%, oklab(0.198502 -0.0294566 -0.00174622 / 0.15",
+      "div.absolute.inset-0 → radial-gradient(45% 40% at 0px 0px, rgba(4, 26, 23, 0.45), rgba(0, 0, 0, 0)), radial-gradient(45% 40% at 100% "
+     ],
+     "gradientText": 1,
+     "hairlines": 26,
+     "hairlineSamples": [
+      "a.border-b.border-ivory/10 342px",
+      "a.border-b.border-ivory/10 342px",
+      "a.border-b.border-ivory/10 342px",
+      "a.border-b.border-ivory/10 342px",
+      "a.border-b.border-ivory/10 342px"
+     ],
+     "outlinedBoxes": 7,
+     "dashed": 0,
+     "blurred": 9,
+     "roundedBoxes": 12,
+     "boxRadius": 24,
+     "squareMedia": 10,
+     "roundedMedia": 10,
+     "mediaRadius": 16,
+     "textShadow": 16,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 520
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3953
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 5725
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 9276
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.57
+     },
+     {
+      "type": "img",
+      "ratio": 0.57
+     },
+     {
+      "type": "img",
+      "ratio": 0.57
+     },
+     {
+      "type": "img",
+      "ratio": 0.57
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 65,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "geist",
+     "geist fallback",
+     "instrument serif",
+     "__nextjs-geist"
+    ]
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "2 headline(s) wrap past two lines at 1440px: \"A dental visit should feel less like an appointm\" → 3 lines (16 words, 69.1px, a paragraph set above 36px); \"“One morning appointment and I walked out with a\" → 5 lines (29 words, 51.8px, a paragraph set above 36px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "mixed-font-headline",
+   "width": 1440,
+   "message": "9 headline(s) switch typeface or to italic mid-line (the \"one italic serif word\" move).",
+   "fix": "Set the whole headline in one face. Emphasis comes from the words.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "6 eyebrow/kicker label(s) above headings: \"Google reviews\" above \"Wellness & Aesthetic\"; \"$145\" above \"Dental implants\"; \"$3,200\" above \"Veneers & smile design\"; \"$3,900\" above \"Whitening\"; \"$1,450 / tooth\" above \"Emergency dentistry\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\", \"04\", \"05\", \"06\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "emoji",
+   "width": 1440,
+   "message": "Emoji in the page: ★ ✦ ✓",
+   "fix": "Remove. Use words or real imagery.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "9 gradient fill(s): section#hero.hero.grain → radial-gradient(46% 58% at 54% 52%, rgba(23, 107, 97, 0.92) 0%, rgba(10, 58, 52, 0.72) 44%, rgba(4, 26, 23, 0. | div.absolute.inset-0 → linear-gradient(90deg, rgba(4, 26, 23, 0.35) 0%, rgba(4, 26, 23, 0.06) 32%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0 | div.absolute.inset-x-0 → linear-gradient(oklab(0.198502 -0.0294566 -0.00174622 / 0.45) 0%, oklab(0.198502 -0.0294566 -0.00174622 / 0.15",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient-text",
+   "width": 1440,
+   "message": "1 gradient-filled text element(s).",
+   "fix": "Solid colour text.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "3 box-shadow(s) on elements at rest: span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0 | span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0 | span.relative.size-11 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "text-shadow",
+   "width": 1440,
+   "message": "24 text-shadow(s).",
+   "fix": "Remove; fix legibility with a scrim or a different crop.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "32 thin rule(s)/divider line(s): div.text-legible.relative 1440px | div.overflow-hidden.border-y 1440px | dl.grid.grid-cols-2 516px | div.border-b.border-gold/25 258px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "7 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "glass",
+   "width": 1440,
+   "message": "9 backdrop-blur surfaces.",
+   "fix": "One blurred sticky bar at most; glass cards are a tell.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 1440,
+   "message": "4 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (section #f6efe7, section #ece2d6, button #f6efe7).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "24 different font sizes (11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 30, 36, 42, 52, 60, 61, 64, 69, 72, 75, 86, 187, 346).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "side-scroll",
+   "width": 1440,
+   "message": "1 row(s) scroll sideways with content past their edge.",
+   "fix": "Jurors and most visitors read a row cut at the edge as clipped, not as scrollable. Wrap it onto more lines, or end it inside the grid.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "18 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 768,
+   "message": "2 headline(s) wrap past two lines at 768px: \"A dental visit should feel less like an appointm\" → 3 lines (16 words, 36.9px, a paragraph set above 32px); \"Every treatment, considered.\" → 3 lines (3 words, 46.1px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 768,
+   "message": "Large text lies under another element at some scroll position: \"Your new smile starts with a conversation.\" (screen 12, 100% hidden); \"conversation.\" (screen 12, 100% hidden); \"A dental visit should feel less like an appointm\" (screen 2, 100% hidden); \"looked after.\" (screen 2, 100% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"A dental visit should feel less like an appointm\" → 4 lines (16 words, 32px, a paragraph set above 24px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "first-action",
+   "width": 390,
+   "message": "No visible button in the first phone screen.",
+   "fix": "On a phone the first screen still holds the headline, the supporting sentence and the action; move navigation into one row or a menu so it does not push them down."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/desktop-fold.jpg",
+   "pages": [
+    "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/desktop-page-01.jpg",
+    "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/desktop-page-02.jpg",
+    "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/desktop-page-03.jpg"
+   ]
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/tablet-fold.jpg",
+   "pages": [
+    "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/tablet-page-01.jpg",
+    "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/tablet-page-02.jpg"
+   ]
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/mobile-fold.jpg",
+   "pages": [
+    "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/mobile-page-01.jpg",
+    "/Users/talisman/Desktop/recollia/dental/.taste-skill/inspect/mobile-page-02.jpg"
+   ]
+  }
+ ]
+}

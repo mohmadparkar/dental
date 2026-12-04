@@ -1,26 +1,251 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0e0b09;
+  --color-espresso: #17110e;
+  --color-cocoa: #231915;
+  --color-teal-950: #041a17;
+  --color-teal-800: #0a3a34;
+  --color-teal-700: #0f5c53;
+  --color-teal: #176b61;
+  --color-teal-400: #3e9488;
+  --color-mint: #c4ecdf;
+  --color-ivory: #f6efe7;
+  --color-bone: #ece2d6;
+  --color-sand: #d6c8b7;
+  --color-gold: #c8a27c;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-ink);
+}
+
+/* ---------- shared atoms ---------- */
+/* readable type over photography: soft wide shadow instead of a heavy overlay */
+.text-legible {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 2px 24px rgba(0, 0, 0, 0.38);
+}
+
+/* ---------- header ---------- */
+.nav-link {
+  position: relative;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.85;
+  transition: opacity 0.3s;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.nav-link:hover,
+.nav-link[aria-current="true"],
+.nav-link[aria-expanded="true"] {
+  opacity: 1;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after,
+.nav-link[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+.nav-item {
+  transition: background 0.25s;
+}
+.nav-item:hover {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.nav-icon {
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  transition: background 0.3s, border-color 0.3s;
+}
+.nav-icon:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.serif-i {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* warm, unified photography */
+.photo {
+  filter: saturate(0.7) contrast(1.04);
+  transition: filter 0.8s var(--ease-out-expo), transform 1.2s var(--ease-out-expo);
+}
+.mono {
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.7s var(--ease-out-expo), transform 1.2s var(--ease-out-expo);
+}
+.group:hover .mono {
+  filter: grayscale(0) saturate(0.85);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  /* emerald-teal spotlight stage */
+  background-color: #041a17;
+  background-image:
+    radial-gradient(ellipse 46% 58% at 54% 52%, rgba(23, 107, 97, 0.92) 0%, rgba(10, 58, 52, 0.72) 44%, rgba(4, 26, 23, 0.96) 82%),
+    linear-gradient(125deg, #0d4b44 0%, #072b27 52%, #031412 100%);
+}
+.hero-in {
+  animation: rise 1.2s var(--ease-out-expo) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+}
+@keyframes fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ---------- marquee ---------- */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- vertical type (from the S&Co reference, reworked) ---------- */
+.vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* ---------- reveal on scroll (only once JS is ready, so no-JS still shows content) ---------- */
+.motion-ready [data-reveal] {
+  transition:
+    opacity 1.1s var(--ease-out-expo),
+    transform 1.1s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.motion-ready [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.motion-ready [data-reveal="fade"]:not(.is-in) {
+  transform: none;
+}
+.motion-ready [data-reveal="clip"] {
+  transition: clip-path 1.4s var(--ease-out-expo);
+}
+.motion-ready [data-reveal="clip"]:not(.is-in) {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+}
+.motion-ready [data-reveal="clip"].is-in {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- faq ---------- */
+details summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+details[open] .faq-body {
+  animation: rise 0.6s var(--ease-out-expo) both;
+}
+
+/* ---------- form ---------- */
+.field {
+  width: 100%;
+  background: rgba(246, 239, 231, 0.06);
+  border: 1px solid rgba(246, 239, 231, 0.18);
+  border-radius: 6px;
+  padding: 14px 16px;
+  color: var(--color-ivory);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  color-scheme: dark;
+}
+.field::placeholder {
+  color: rgba(246, 239, 231, 0.45);
+}
+.field:focus {
+  border-color: var(--color-mint);
+  background: rgba(246, 239, 231, 0.1);
+}
+.chip {
+  border: 1px solid rgba(246, 239, 231, 0.22);
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out-expo);
+  user-select: none;
+}
+input:checked + .chip {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  border-color: var(--color-ivory);
+}
+input:focus-visible + .chip {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
