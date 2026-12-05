@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #12211a;
+  --color-ink: #1f1f1f;
   --color-espresso: #17110e;
   --color-cocoa: #231915;
   /* Watermelon, straight from the logo: rind green, leaf green, cream rind, melon pink.
@@ -14,11 +14,11 @@
   --color-mint: #f3f9e3;
   --color-rind: #218e3e;
   --color-leaf: #35c05a;
-  --color-melon: #ff4f6e;
-  --color-ivory: #f9fcf1;
-  --color-bone: #eef5df;
-  --color-sand: #dfe9cf;
-  --color-gold: #ff4f6e;
+  --color-melon: #f26b6b;
+  --color-ivory: #fbf7ee;
+  --color-bone: #f3ecdf;
+  --color-sand: #e7dfd0;
+  --color-gold: #f26b6b;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
   --font-display: var(--font-poppins), var(--font-geist), ui-sans-serif, sans-serif;
@@ -436,4 +436,59 @@ input:focus-visible + .chip {
 @keyframes hub-pulse {
   from { stroke-dashoffset: 28; }
   to { stroke-dashoffset: -260; }
+}
+
+/* hero still: a very slow scale-up, about 5% over 12 seconds, once */
+.hero-zoom {
+  animation: hero-zoom 12s ease-out both;
+}
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* Mellie: wings flutter, the star on her antenna twinkles */
+.mellie-wings {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: mellie-flutter 2.6s ease-in-out infinite;
+}
+@keyframes mellie-flutter {
+  50% { transform: scaleX(0.92) translateY(-2px); }
+}
+.mellie-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* a slow zoom toward the picture as its section scrolls through (3D X-ray, handbook 06) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-zoom {
+      animation: scroll-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes scroll-zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.12); }
+    }
+  }
+}
+
+/* Experience: the slow crossfade (three stills, about 1.6s fades, six seconds each) */
+.xfade > * {
+  opacity: 0;
+  animation: xfade 18s infinite;
+}
+.xfade > :nth-child(2) { animation-delay: 6s; }
+.xfade > :nth-child(3) { animation-delay: 12s; }
+@keyframes xfade {
+  0% { opacity: 0; }
+  9%, 33% { opacity: 1; }
+  42%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xfade > :first-child { opacity: 1; }
 }

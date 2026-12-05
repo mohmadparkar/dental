@@ -54,10 +54,10 @@ const DENTIST: Node[] = [
   { id: "notes", name: "Clinical notes", icon: ICON.notes },
 ];
 const RULES: Rule[] = [
-  { id: "r1", ai: "booking", dentist: "diagnosis", text: "Melon books the visit and sends reminders. Your dentist examines and diagnoses." },
+  { id: "r1", ai: "booking", dentist: "diagnosis", text: "Mellie books the visit and sends reminders. Your dentist examines and diagnoses." },
   { id: "r2", ai: "forms", dentist: "notes", text: "Forms arrive filled in and an AI scribe drafts notes. Your dentist reviews and signs them." },
   { id: "r3", ai: "insurance", dentist: "plan", text: "Benefits are checked ahead. Your dentist's plan comes with a plain-language estimate." },
-  { id: "r4", ai: "aftercare", dentist: "rx", text: "Melon sends your dentist's aftercare. Any prescription is your dentist's call alone." },
+  { id: "r4", ai: "aftercare", dentist: "rx", text: "Mellie sends your dentist's aftercare. Any prescription is your dentist's call alone." },
 ];
 
 type Track = { x: number; y: number; tail: string; from: { x: number; y: number }; main: string };
@@ -123,12 +123,12 @@ function NodeButton({
   );
 }
 
-/* who stands behind each side: Melon for the busywork, the two dentists (their own faces) for the care */
+/* who stands behind each side: Mellie for the busywork, the two dentists (their own faces) for the care */
 const AiTeam = () => (
   <div className="flex items-center gap-3">
     <Mark size={44} />
     <p className="text-left leading-tight">
-      <span className="font-display block text-[1.15rem] font-semibold text-ivory">Melon&rsquo;s AI team</span>
+      <span className="font-display block text-[1.15rem] font-semibold text-ivory">Mellie&rsquo;s AI team</span>
       <span className="text-sm text-leaf">prepares</span>
     </p>
   </div>

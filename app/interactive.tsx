@@ -1,7 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
+import { SITE } from "./site";
+import { MellieFace } from "./mellie";
 import {
   ArrowRightIcon,
   ArrowUpIcon,
@@ -19,6 +23,12 @@ export type Slide = { src: string; alt: string };
 
 /* ---------- Scroll reveal and counters: one observer for the page ---------- */
 export function Motion() {
+  // re-arm the reveals on every page: the layout (and this component) survive client navigation
+  const path = usePathname();
+  useEffect(() => {
+    // a refresh opens at the top of the page (or at its #section), never mid-scroll
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }, []);
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("motion-ready");
@@ -49,7 +59,9 @@ export function Motion() {
         (entries) =>
           entries.forEach((e) => {
             // also reveal what is already above the screen (a reload or a jump landed past it)
-            if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
+            // (elements that are not displayed have an empty box: leave them for later)
+            const box = e.boundingClientRect;
+            if (!e.isIntersecting && (box.bottom > 0 || (box.width === 0 && box.height === 0))) return;
             onHit(e.target as HTMLElement);
             o.unobserve(e.target);
           }),
@@ -93,7 +105,9 @@ export function Motion() {
     const sweep = () => {
       raf = 0;
       document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in),[data-count]:not(.is-in)").forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.5) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return; // not displayed at this width
+        if (r.top < window.innerHeight * 0.5) {
           const late = el.closest<HTMLElement>("[data-late]");
           if (late) late.querySelectorAll<HTMLElement>("[data-reveal],[data-count]").forEach(show);
           else show(el);
@@ -120,11 +134,11 @@ export function Motion() {
       edge.disconnect();
       lineWatch.disconnect();
     };
-  }, []);
+  }, [path]);
   return null;
 }
 
-/* ---------- Navigation: logo, Melon, the opening list and a menu button on every screen size.
+/* ---------- Navigation: logo, Mellie, the opening list and a menu button on every screen size.
    The menu opens full screen (after the reference): large tracked-caps links staggering in,
    with gold-headed groups for the dentists and the visit. ---------- */
 // premium icon set (Phosphor), duotone so the second tone picks up the current colour softly
@@ -140,14 +154,15 @@ const glass = (light: boolean) =>
       : "border-white/25 bg-white/[0.09] text-ivory [--nb:rgba(255,255,255,.22)] shadow-[inset_0_1px_0_rgba(255,255,255,.2),0_12px_32px_-14px_rgba(0,0,0,.55)] [&_a:hover]:bg-white/10 [&_button:hover]:bg-white/10"
   }`;
 
+// the seven top-level pages (handbook part 03)
 const MENU = [
-  ["Home", "#hero"],
-  ["Meet Melon", "#melon"],
-  ["What a visit looks like", "#visit"],
-  ["Your privacy", "#privacy"],
-  ["Who does what", "#roles"],
-  ["Your dentists", "#dentists"],
-  ["Join the opening list", "#join"],
+  ["Home", "/"],
+  ["The Experience", "/experience"],
+  ["Meet the Doctors", "/doctors"],
+  ["Services", "/services"],
+  ["Technology", "/technology"],
+  ["Insurance and Membership", "/insurance"],
+  ["Contact", "/contact"],
 ] as const;
 
 export function Nav() {
@@ -157,7 +172,8 @@ export function Nav() {
   const [lightTop, setLightTop] = useState(false);
   const [lightBottom, setLightBottom] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#hero");
+  const path = usePathname();
+  const active = MENU.find(([, h]) => (h === "/" ? path === "/" : path.startsWith(h)))?.[1] ?? "";
 
   useEffect(() => {
     const on = () => {
@@ -185,21 +201,6 @@ export function Nav() {
     return () => removeEventListener("keydown", esc);
   }, [open]);
 
-  // which section is in view: shown in bold in the menu, like the reference's "HOME"
-  useEffect(() => {
-    const linked = new Set<string>(MENU.map(([, h]) => h));
-    const spy = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const id = `#${e.target.id}`;
-          if (linked.has(id)) setActive(id);
-        }),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    document.querySelectorAll("main > section").forEach((el) => spy.observe(el));
-    return () => spy.disconnect();
-  }, []);
 
   const close = () => setOpen(false);
   const stagger = (i: number) => ({ transitionDelay: open ? `${120 + i * 45}ms` : "0ms" });
@@ -217,24 +218,24 @@ export function Nav() {
             }`}
           />
           <div className={`pointer-events-auto flex border ${glass(lightTop && !open)}`}>
-            <a href="#melon" onClick={close} className="group hidden h-12 items-center gap-3 px-5 transition-colors md:h-14 xl:flex">
+            <Link href="/#mellie" onClick={close} className="group hidden h-12 items-center gap-3 px-5 transition-colors md:h-14 xl:flex">
               <ChatIcon />
               <span className="leading-tight">
-                <span className="block text-[0.7rem] tracking-wide opacity-65">Questions, any hour</span>
-                <span className="block text-[0.95rem] font-medium">Talk to Melon</span>
+                <span className="block text-[0.7rem] tracking-wide opacity-65">Questions?</span>
+                <span className="block text-[0.95rem] font-medium">Ask Mellie</span>
               </span>
-            </a>
-            <a href="#melon" onClick={close} aria-label="Talk to Melon" className="grid size-12 place-items-center transition-colors md:size-14 xl:hidden">
+            </Link>
+            <Link href="/#mellie" onClick={close} aria-label="Ask Mellie" className="grid size-12 place-items-center transition-colors md:size-14 xl:hidden">
               <ChatIcon />
-            </a>
-            <a
-              href="#join"
+            </Link>
+            <Link
+              href="/#join"
               onClick={close}
               className="hidden h-12 items-center gap-2.5 border-l border-[color:var(--nb)] px-6 text-[0.9rem] font-medium transition-colors sm:flex md:h-14"
             >
               <MailIcon />
               Join the opening list
-            </a>
+            </Link>
             <MenuButton open={open} onClick={() => setOpen(!open)} />
           </div>
         </div>
@@ -321,13 +322,13 @@ export function Mark({ size = 34 }: { size?: number }) {
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <a href="#hero" className={`flex items-center gap-2.5 ${className}`} aria-label="Watermelon Dental, home">
+    <Link href="/" className={`flex items-center gap-2.5 ${className}`} aria-label={`${SITE.name}, home`}>
       <Mark />
       <span className="leading-none">
         <span className="font-display block text-[1.2rem] font-bold tracking-[-0.03em]">watermelon</span>
         <span className="font-display mt-1 block text-[0.72rem] font-medium tracking-[0.42em] opacity-75">dental</span>
       </span>
-    </a>
+    </Link>
   );
 }
 
@@ -443,7 +444,7 @@ export function DoctorRail({ doctors }: { doctors: Doctor[] }) {
   );
 }
 
-/* ---------- Melon chat. A working chat front end: type anything, answers stream in word by word,
+/* ---------- Mellie chat. A working chat front end: type anything, answers stream in word by word,
    some come with an action card. The answers are matched locally from what the practice has approved,
    so nothing typed here leaves the page. To put a real model behind it, replace `reply()`.
    The thread scrolls inside the panel, so the page never jumps. ---------- */
@@ -489,17 +490,25 @@ const INTENTS: { test: RegExp; text: string; card?: Card }[] = [
     card: "map",
   },
   {
+    test: /(hour|saturday|friday|weekend|time do you|what time)/i,
+    text: `Once we open: ${SITE.hours.map(([d, h]) => `${d}, ${h}`).join("; ")}. These hours are still being finalised.`,
+  },
+  {
+    test: /(phone|number|call you|ring)/i,
+    text: `You can call the practice on ${SITE.phone.display}.`,
+  },
+  {
     test: /(book|appointment|schedule|visit|slot|available|opening|open|when)/i,
     text: "Booking opens shortly before we do in February 2027. Join the opening list and we'll email you before anyone else.",
     card: "join",
   },
   {
     test: /(insurance|cost|price|pay|afford|estimate|fee|how much)/i,
-    text: "We check your insurance benefits ahead of time, and your dentist gives you the plan, the alternatives and an estimate in plain language before anything starts.",
+    text: `${SITE.insurance} We check your benefits ahead of time, and your dentist gives you the plan and an estimate in plain language before anything starts.`,
   },
   {
     test: /(dentist|doctor|dr\.?|who|jude|roy|karmen|battikha|team)/i,
-    text: "Watermelon Dental is independent and owned by the two dentists who will treat you: Dr. Jude Roy and Dr. Karmen Battikha.",
+    text: `${SITE.name} is independent and owned by the two dentists who will treat you: Dr. Jude Roy, who speaks English and Tamil, and Dr. Karmen Battikha, who speaks English, Arabic and Spanish.`,
   },
   {
     test: /(person|human|someone|staff|real|call|phone|speak to)/i,
@@ -508,9 +517,9 @@ const INTENTS: { test: RegExp; text: string; card?: Card }[] = [
   },
   {
     test: /(are you (an )?(ai|bot|robot|human)|who are you|what are you)/i,
-    text: "I'm Melon, an AI assistant. I'll always tell you that, and I'll hand you to a person whenever you ask.",
+    text: "I'm Mellie, an AI assistant. I'll always tell you that, and I'll hand you to a person whenever you ask.",
   },
-  { test: /^(hi|hey|hello|hola|yo|good (morning|afternoon|evening))\b/i, text: "Hello! I'm Melon. Ask me anything about Watermelon Dental, or pick one of the suggestions below." },
+  { test: /^(hi|hey|hello|hola|yo|good (morning|afternoon|evening))\b/i, text: `Hello! I'm Mellie. Ask me anything about ${SITE.name}, or pick one of the suggestions below.` },
   { test: /(thank|thanks|great|perfect|cool)/i, text: "You're welcome. Anything else I can help with?" },
 ];
 
@@ -526,7 +535,7 @@ function reply(q: string): Omit<Msg, "id" | "me"> {
 
 const Avatar = () => (
   <span className="mt-0.5 shrink-0">
-    <Mark size={28} />
+    <MellieFace size={26} />
   </span>
 );
 
@@ -576,7 +585,7 @@ function ActionCard({ card }: { card: Card }) {
   );
 }
 
-export function MelonChat({ mascot }: { mascot?: React.ReactNode }) {
+export function MellieChat({ mascot }: { mascot?: React.ReactNode }) {
   const [log, setLog] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
   const [stream, setStream] = useState<{ id: number; words: number } | null>(null);
@@ -630,11 +639,11 @@ export function MelonChat({ mascot }: { mascot?: React.ReactNode }) {
     <div className="flex h-[min(30rem,68svh)] min-w-0 flex-col overflow-hidden rounded-[22px] border border-ink/10 bg-white shadow-[0_40px_80px_-50px_rgba(18,33,26,.55)] lg:h-[min(41rem,calc(100svh-9rem))]">
       {/* header */}
       <div className="flex items-center gap-3 border-b border-ink/8 px-5 py-3.5">
-        <Mark size={36} />
+        <MellieFace size={32} mood="wink" />
         <p className="leading-tight">
-          <span className="font-display block font-semibold">Melon</span>
+          <span className="font-display block font-semibold">{SITE.assistant}</span>
           <span className="flex items-center gap-1.5 text-[0.8rem] text-ink/55">
-            AI assistant<span className="max-sm:hidden">, replies instantly</span>
+            AI assistant, preview
           </span>
         </p>
         {log.length > 0 && (
@@ -657,8 +666,8 @@ export function MelonChat({ mascot }: { mascot?: React.ReactNode }) {
         {log.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
             <div className="w-24 md:w-36">{mascot}</div>
-            <p className="font-display mt-4 text-[1.6rem] leading-tight font-bold tracking-[-0.03em]">Hi, I&rsquo;m Melon.</p>
-            <p className="mt-1.5 max-w-xs text-ink/60">The AI at our front desk. Ask me anything about Watermelon Dental.</p>
+            <p className="font-display mt-4 text-[1.6rem] leading-tight font-bold tracking-[-0.03em]">Hi, I&rsquo;m Mellie.</p>
+            <p className="mt-1.5 max-w-xs text-ink/60">Our AI assistant. Ask me anything about {SITE.name}.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -683,7 +692,7 @@ export function MelonChat({ mascot }: { mascot?: React.ReactNode }) {
               );
             })}
             {typing && (
-              <div className="flex gap-2.5" aria-label="Melon is typing">
+              <div className="flex gap-2.5" aria-label="Mellie is typing">
                 <Avatar />
                 <p className="inline-flex gap-1 rounded-2xl rounded-tl-md bg-mint px-4 py-3.5">
                   {[0, 1, 2].map((d) => (
@@ -715,13 +724,13 @@ export function MelonChat({ mascot }: { mascot?: React.ReactNode }) {
         )}
         <form onSubmit={submit} className="flex items-center gap-2 rounded-xl border border-ink/15 bg-white py-1.5 pr-1.5 pl-4 transition-colors focus-within:border-rind">
           <label htmlFor="melon-q" className="sr-only">
-            Message Melon
+            Message Mellie
           </label>
           <input
             id="melon-q"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="Ask Melon anything…"
+            placeholder="Ask Mellie anything…"
             autoComplete="off"
             maxLength={300}
             className="min-w-0 flex-1 bg-transparent py-2 text-[0.95rem] text-ink outline-none placeholder:text-ink/40"
@@ -735,7 +744,7 @@ export function MelonChat({ mascot }: { mascot?: React.ReactNode }) {
           </button>
         </form>
         <p className="mt-2 px-2 text-center text-[0.72rem] text-ink/45">
-          Preview: answers are scripted by the practice and nothing you type leaves this page. Melon doesn&rsquo;t give medical advice.
+          Preview: answers are scripted by the practice and nothing you type leaves this page. Mellie doesn&rsquo;t give medical advice.
         </p>
       </div>
     </div>
@@ -802,34 +811,7 @@ export function Countdown() {
   }, []);
   return (
     <span className="tabular-nums" aria-live="polite">
-      {days ?? "—"}
+      {days ?? ""}
     </span>
-  );
-}
-
-/* ---------- Live Sugar Land time (Central), for "Melon answers 24/7": proof by the clock ---------- */
-export function SugarLandTime() {
-  const [t, setT] = useState<{ time: string; day: string } | null>(null);
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" });
-    const day = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "long" });
-    const tick = () => {
-      const now = new Date();
-      setT({ time: fmt.format(now).toLowerCase(), day: day.format(now) });
-    };
-    const first = requestAnimationFrame(tick);
-    const id = setInterval(tick, 15_000);
-    return () => {
-      cancelAnimationFrame(first);
-      clearInterval(id);
-    };
-  }, []);
-  return (
-    <>
-      <span className="block tabular-nums">{t?.time ?? "9:00 pm"}</span>
-      <span className="font-sans mt-3 block text-lg leading-snug font-normal tracking-normal whitespace-normal text-white/85">
-        {t ? `${t.day} in Sugar Land. Melon is answering.` : "Any hour in Sugar Land. Melon is answering."}
-      </span>
-    </>
   );
 }
