@@ -1,21 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0e0b09;
+  --color-ink: #12211a;
   --color-espresso: #17110e;
   --color-cocoa: #231915;
-  --color-teal-950: #041a17;
-  --color-teal-800: #0a3a34;
-  --color-teal-700: #0f5c53;
-  --color-teal: #176b61;
-  --color-teal-400: #3e9488;
-  --color-mint: #c4ecdf;
-  --color-ivory: #f6efe7;
-  --color-bone: #ece2d6;
-  --color-sand: #d6c8b7;
-  --color-gold: #c8a27c;
+  /* Watermelon, straight from the logo: rind green, leaf green, cream rind, melon pink.
+     (Token names are kept from the first build: "teal" = rind greens, "gold" = the pink accent line.) */
+  --color-teal-950: #0c3a1e;
+  --color-teal-800: #146a33;
+  --color-teal-700: #1a7d39;
+  --color-teal: #218e3e;
+  --color-teal-400: #35c05a;
+  --color-mint: #f3f9e3;
+  --color-rind: #218e3e;
+  --color-leaf: #35c05a;
+  --color-melon: #ff4f6e;
+  --color-ivory: #f9fcf1;
+  --color-bone: #eef5df;
+  --color-sand: #dfe9cf;
+  --color-gold: #ff4f6e;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
+  --font-display: var(--font-poppins), var(--font-geist), ui-sans-serif, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -74,17 +80,8 @@ body {
 
 /* ---------- hero ---------- */
 .hero {
-  /* emerald-teal spotlight stage */
-  background-color: #041a17;
-  background-image:
-    radial-gradient(ellipse 46% 58% at 54% 52%, rgba(23, 107, 97, 0.92) 0%, rgba(10, 58, 52, 0.72) 44%, rgba(4, 26, 23, 0.96) 82%),
-    linear-gradient(125deg, #0d4b44 0%, #072b27 52%, #031412 100%);
-}
-/* phones: flat ground under the hero photo so its fade has no glow band beneath it */
-@media (max-width: 1023.98px) {
-  #hero.hero {
-    background-image: none;
-  }
+  /* flat ground; the photo covers it edge to edge */
+  background-color: #0c3a1e;
 }
 .hero-in {
   animation: rise 1.2s var(--ease-out-expo) both;
@@ -309,4 +306,134 @@ input:focus-visible + .chip {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Melon floats */
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.bob {
+  animation: bob 4s ease-in-out infinite;
+}
+@keyframes wave {
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+/* ---------- vignettes (app/visuals.tsx) ----------
+   One 7s timeline for every loop: k1…k5 appear in turn, g2…g4 grow, all reset at the end.
+   Transform + opacity only; paused until on screen (.is-playing set by Motion). */
+.vg * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vg:not(.is-playing) * {
+  animation-play-state: paused !important;
+}
+.vg .k1 { animation: k1 7s infinite both; }
+.vg .k2 { animation: k2 7s infinite both; }
+.vg .k3 { animation: k3 7s infinite both; }
+.vg .k4 { animation: k4 7s infinite both; }
+.vg .k5 { animation: k5 7s infinite both; }
+.vg .kt { animation: kt 7s infinite both; }
+@keyframes k1 { 0%, 4% { opacity: 0; transform: translateY(5px); } 10%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes k2 { 0%, 18% { opacity: 0; transform: translateY(5px); } 24%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes k3 { 0%, 32% { opacity: 0; transform: translateY(5px); } 38%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes k4 { 0%, 46% { opacity: 0; transform: translateY(5px) scale(.96); } 52%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes k5 { 0%, 60% { opacity: 0; transform: translateY(5px) scale(.96); } 66%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes kt { 0%, 20% { opacity: 0; } 23%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
+
+.vg .g2, .vg .g3, .vg .g4 { transform-origin: left center; }
+.vg .g2 { animation: g2 7s infinite both; }
+.vg .g3 { animation: g3 7s infinite both; }
+.vg .g4 { animation: g4 7s infinite both; }
+@keyframes g2 { 0%, 14% { transform: scaleX(0); } 28%, 88% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes g3 { 0%, 26% { transform: scaleX(0); } 40%, 88% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes g4 { 0%, 38% { transform: scaleX(0); } 52%, 88% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+
+/* the car drives up and parks, then the loop resets out of sight */
+.vg .drive { animation: drive 7s infinite both; }
+@keyframes drive {
+  0% { transform: translateX(-70px); opacity: 0; }
+  6% { opacity: 1; }
+  62%, 88% { transform: translateX(96px); opacity: 1; }
+  96%, 100% { transform: translateX(96px); opacity: 0; }
+}
+/* the dentist signs: the stroke draws itself */
+.vg .sig { stroke-dasharray: 120; animation: sig 7s infinite both; }
+@keyframes sig { 0%, 58% { stroke-dashoffset: 120; } 74%, 88% { stroke-dashoffset: 0; } 97%, 100% { stroke-dashoffset: 120; } }
+.vg .ecg { stroke-dasharray: 420; animation: ecg 3.5s linear infinite; }
+@keyframes ecg { from { stroke-dashoffset: 420; } to { stroke-dashoffset: -420; } }
+.vg .scan { animation: scan 2.2s ease-in-out infinite alternate; }
+@keyframes scan { to { transform: translateY(60px); } }
+.vg .beat { animation: beat 1.4s ease-in-out infinite; }
+@keyframes beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.14); } 35% { transform: scale(1.04); } }
+.vg .twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .2; transform: scale(.7); } }
+.vg .hop { animation: hop .9s ease-in-out infinite; }
+@keyframes hop { 50% { transform: translateY(-2.5px); } }
+.vg .blink { animation: blink 1.6s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.vg .shackle { animation: shackle 7s infinite both; }
+@keyframes shackle { 0%, 20% { transform: translateY(-5px); } 30%, 90% { transform: none; } 100% { transform: translateY(-5px); } }
+.vg .seek { animation: seek 7s infinite both; }
+@keyframes seek {
+  0%, 6% { transform: translate(0, 0); }
+  18% { transform: translate(80px, 0); }
+  30% { transform: translate(40px, 38px); }
+  44%, 88% { transform: translate(80px, 38px); }
+  100% { transform: translate(0, 0); }
+}
+.vg .logroll { animation: logroll 9s linear infinite; }
+@keyframes logroll { to { transform: translateY(-110px); } }
+.vg .ring { animation: ring 2s ease-out infinite; }
+@keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(2.1); opacity: 0; } }
+.vg .flow { animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -11; } }
+.vg .pin { animation: pin 7s infinite both; }
+@keyframes pin {
+  0% { transform: translateY(-40px); opacity: 0; }
+  8% { transform: translateY(0); opacity: 1; }
+  12% { transform: translateY(-7px); }
+  16%, 88% { transform: translateY(0); opacity: 1; }
+  96%, 100% { transform: translateY(-40px); opacity: 0; }
+}
+.vg .travel { animation: travel 2.4s ease-in-out infinite; }
+@keyframes travel { to { transform: translateX(104px); } }
+
+/* journey timelines: a line that draws down, dots that light as it passes */
+.motion-ready .journey:not(.is-in) .journey-line { transform: scaleY(0); }
+.journey-line { transform-origin: top; transition: transform 1.6s var(--ease-out-expo) .2s; }
+.motion-ready .journey:not(.is-in) .journey-dot { transform: scale(0); }
+.journey-dot { transition: transform .5s var(--ease-out-expo); }
+
+/* greeting that cycles through the four languages */
+.cycle > * {
+  opacity: 0;
+  animation: cycle 8s infinite;
+}
+.cycle > :nth-child(2) { animation-delay: 2s; }
+.cycle > :nth-child(3) { animation-delay: 4s; }
+.cycle > :nth-child(4) { animation-delay: 6s; }
+@keyframes cycle {
+  0% { opacity: 0; transform: translateY(8px); }
+  4%, 22% { opacity: 1; transform: none; }
+  26%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* who-does-what hub: a short dash that travels along the active track */
+.hub-pulse {
+  stroke-dasharray: 28 280;
+  animation: hub-pulse 2.4s linear infinite;
+}
+.hub-pulse-late {
+  animation-delay: 1s;
+  stroke-dashoffset: 28;
+}
+@keyframes hub-pulse {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: -260; }
 }

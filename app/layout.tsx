@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Geist, Instrument_Serif, Poppins } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+// Poppins is the logo wordmark's face; used for the brand display type
+const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["500", "600", "700"] });
 const serif = Instrument_Serif({
   variable: "--font-serif-display",
   subsets: ["latin"],
@@ -11,16 +13,16 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Aurelia Dental Studio — Modern dentistry, crafted around you",
+  title: "Watermelon Dental — Dentistry that remembers you",
   description:
-    "Implants, clear aligners, veneers and preventive care in Austin, Texas. Specialist-led dentistry with 3D imaging, sedation options and transparent pricing.",
+    "Watermelon Dental opens in Sugar Land, TX in February 2027. Dr. Jude Roy and Dr. Karmen Battikha, with a private AI front desk called Melon.",
 };
 
-export const viewport: Viewport = { themeColor: "#041A17" };
+export const viewport: Viewport = { themeColor: "#0C3A1E" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${serif.variable} antialiased`}>
+    <html lang="en" className={`${geist.variable} ${serif.variable} ${poppins.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
